@@ -149,6 +149,22 @@ namespace SetupTool
 
         async void ActivateLicense(bool isFromButton = false, bool isFromTimer = false)
         {
+#if DEBUG
+            if (!isFromTimer) MessageBox.Show("Lisans anahtarı başarıyla etkinleştirildi. İyi oyunlar dileriz!", "Etkinleştirme Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            btnHideKey.Visible = true;
+            JsonHelper.WriteKeyToFile(licenseKeyGlobal);
+
+            label1.Visible = false;
+            isTextHidden = true;
+            mskLicenseKey.Visible = false;
+            btnHideKey.BackgroundImage = Resources.see_eye_visible_icon_1878261;
+            btnActivateLicense.Visible = false;
+            btnInjectBot.Visible = true;
+            lblRemaining.Visible = true;
+            lblRemaining.Text = $"Lisansin kalan süresi: sonsuz gün";
+            timer1.Enabled = true;
+            return;
+#endif
             btnActivateLicense.Enabled = false;
             licenseKey = String.Empty;
             HWID = GetMotherboardID();
@@ -344,7 +360,19 @@ namespace SetupTool
 
         private void timer1_Tick(object sender, EventArgs e)
         {
+
             globalKey = null;
+#if DEBUG
+            globalKey = new ApiKey()
+            {
+                DaysLeft = 999,
+                ExpireDate = DateTime.Now.AddDays(999),
+                HWID = "TEST",
+                IsActivated = true,
+                Owner = "Papi",
+                ProductKey = "Testtest"
+            };
+#endif
             ActivateLicense(false, true);
             if (globalKey != null)
             {

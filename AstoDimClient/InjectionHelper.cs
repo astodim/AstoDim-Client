@@ -13,7 +13,7 @@ namespace SetupTool
         {
             if(File.Exists(dllPath))
             {
-                Injector.InjectDll(dllPath);
+                InjectorUltimate.InjectDll(dllPath);
             }
             else
             {
